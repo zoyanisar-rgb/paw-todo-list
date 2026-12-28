@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PawDo 🐾 Interactive UI Preview</title>
+    <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: 'Quicksand', 'Nunito', system-ui, sans-serif;
+        background-color: #faf6f0;
+      }
+      .heading-font {
+        font-family: 'Nunito', 'Quicksand', sans-serif;
+      }
+      @keyframes catBlink {
+        0%,
+        90%,
+        100% {
+          transform: scaleY(1);
+        }
+        95% {
+          transform: scaleY(0.1);
+        }
+      }
+      @keyframes tailSwish {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(12deg);
+        }
+      }
+      @keyframes earTwitch {
+        0%,
+        85%,
+        100% {
+          transform: rotate(0deg);
+        }
+        90% {
+          transform: rotate(-8deg);
+        }
+        95% {
+          transform: rotate(6deg);
+        }
+      }
+      @keyframes floatZzz {
+        0% {
+          opacity: 0;
+          transform: translateY(0px) scale(0.8);
+        }
+        50% {
+          opacity: 0.9;
+          transform: translateY(-12px) scale(1.1);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-24px) scale(1.3);
+        }
+      }
+      @keyframes bounceGently {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+      @keyframes pawPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.08);
+        }
+      }
+      .animate-blink {
+        transform-origin: center;
+        animation: catBlink 4s infinite;
+      }
+      .animate-tail {
+        transform-origin: bottom left;
+        animation: tailSwish 3s ease-in-out infinite;
+      }
+      .animate-ear {
+        transform-origin: bottom center;
+        animation: earTwitch 5s ease-in-out infinite;
+      }
+      .animate-zzz-1 {
+        animation: floatZzz 3s infinite 0s;
+      }
+      .animate-zzz-2 {
+        animation: floatZzz 3s infinite 1s;
+      }
+      .animate-zzz-3 {
+        animation: floatZzz 3s infinite 2s;
+      }
+      .animate-bounce-gentle {
+        animation: bounceGently 2.5s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen text-[#543D2B] p-3 sm:p-6 flex flex-col items-center"
+  >
+    <!-- Preview Toolbar / Switcher -->
+    <div
+      class="w-full max-w-2xl mb-6 bg-white/90 backdrop-blur border border-[#EADBCE] rounded-2xl p-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2"
+    >
+      <div class="flex items-center gap-2 pl-2">
+        <span class="text-xl">🐾</span>
+        <span
+          class="font-bold text-xs sm:text-sm text-[#7A583E] uppercase tracking-wider"
+          >PawDo UI Preview Mode:</span
+        >
+      </div>
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button
+          onclick="setTab('dashboard')"
+          id="btn-dashboard"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-[#FFE4E8] text-[#9E3A52] shadow-sm"
+        >
+          Tasks View
+        </button>
+        <button
+          onclick="setTab('empty')"
+          id="btn-empty"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-[#7A583E] hover:bg-[#F3ECE4]"
+        >
+          Empty State 💤
+        </button>
+        <button
+          onclick="setTab('celebration')"
+          id="btn-celebration"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-[#7A583E] hover:bg-[#F3ECE4]"
+        >
+          All Done ✨
+        </button>
+        <button
+          onclick="setTab('modal')"
+          id="btn-modal"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-[#7A583E] hover:bg-[#F3ECE4]"
+        >
+          Add/Edit Modal
+        </button>
+        <button
+          onclick="setTab('auth')"
+          id="btn-auth"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-[#7A583E] hover:bg-[#F3ECE4]"
+        >
+          Sign In / Up
+        </button>
+      </div>
+    </div>
+
+    <!-- Main App Shell Mockup -->
+    <div
+      class="w-full max-w-xl bg-[#FFFDF9] border border-[#EADBCE] rounded-3xl shadow-xl overflow-hidden relative pb-10"
+    >
+      <!-- Top Soft Navbar -->
+      <header
+        class="px-6 py-4 bg-white/80 border-b border-[#F0E6DD] flex items-center justify-between"
+      >
+        <div class="flex items-center gap-2.5">
+          <div
+            class="w-10 h-10 rounded-2xl bg-[#FFE4E8] flex items-center justify-center text-xl shadow-inner"
+          >
+            🐾
+          </div>
+          <div>
+            <h1
+              class="heading-font font-extrabold text-xl text-[#543D2B] tracking-tight leading-none"
+            >
+              PawDo
+            </h1>
+            <span class="text-xs text-[#9B7D68] font-medium"
+              >Cozy Cat To-Do</span
+            >
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span
+            class="bg-[#E8E5F8] text-[#58488A] text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-[#D5CFF2]"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
+            ></span>
+            @zoya 🐱
+          </span>
+          <button
+            class="text-xs text-[#9B7D68] hover:text-[#543D2B] p-1.5 rounded-lg hover:bg-[#F5ECE2] transition"
+          >
+            Log out
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Area Container -->
+      <div class="p-5 sm:p-7">
+        <!-- View 1: Main Dashboard with Tasks -->
+        <div id="view-dashboard" class="space-y-6">
+          <!-- Header Companion Card -->
+          <div
+            class="bg-gradient-to-r from-[#FFF0F3] via-[#FAF3F0] to-[#F1EFFB] border border-[#F3DFE5] rounded-3xl p-5 shadow-sm relative overflow-hidden flex items-center justify-between"
+          >
+            <div class="relative z-10 max-w-[65%]">
+              <span
+                class="inline-block bg-white/90 text-[#9E3A52] text-xs font-bold px-2.5 py-1 rounded-full mb-2 shadow-sm border border-[#FFE4E8]"
+              >
+                Good morning! ☀️
+              </span>
+              <h2
+                class="heading-font font-extrabold text-xl sm:text-2xl text-[#543D2B] leading-snug"
+              >
+                Welcome back, Zoya!
+              </h2>
+              <p class="text-xs sm:text-sm text-[#846651] mt-1 font-medium">
+                You have completed
+                <strong class="text-[#9E3A52]">1 of 3</strong> tasks today!
+              </p>
+
+              <!-- Progress Bar -->
+              <div
+                class="w-full bg-white/80 h-3 rounded-full mt-3.5 p-0.5 border border-[#EADBCE] overflow-hidden"
+              >
+                <div
+                  class="bg-gradient-to-r from-[#FFB6C1] to-[#C4B5FD] h-full rounded-full transition-all duration-500"
+                  style="width: 33%"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Animated Header Sitting Cat SVG -->
+            <div class="relative w-28 h-28 flex items-end justify-center">
+              <svg viewBox="0 0 120 120" class="w-24 h-24 drop-shadow-md">
+                <!-- Cat Body -->
+                <ellipse cx="60" cy="85" rx="35" ry="30" fill="#EAD8C7" />
+                <ellipse cx="60" cy="88" rx="28" ry="24" fill="#FBF4ED" />
+                <!-- Animated Tail -->
+                <path
+                  d="M88 85 C 105 85, 115 65, 108 50 C 104 42, 98 48, 100 56 C 102 65, 95 78, 88 85"
+                  fill="#D9C2AD"
+                  class="animate-tail"
+                />
+                <!-- Front Paws -->
+                <ellipse cx="48" cy="108" rx="8" ry="6" fill="#FDF9F5" />
+                <ellipse cx="72" cy="108" rx="8" ry="6" fill="#FDF9F5" />
+                <!-- Cat Head -->
+                <circle cx="60" cy="52" r="28" fill="#EAD8C7" />
+                <!-- Ears -->
+                <polygon
+                  points="36,42 42,20 54,34"
+                  fill="#EAD8C7"
+                  class="animate-ear"
+                />
+                <polygon
+                  points="39,40 43,24 51,34"
+                  fill="#FFB6C1"
+                  class="animate-ear"
+                />
+                <polygon points="84,42 78,20 66,34" fill="#EAD8C7" />
+                <polygon points="81,40 77,24 69,34" fill="#FFB6C1" />
+                <!-- Cheeks & Eyes -->
+                <circle
+                  cx="48"
+                  cy="53"
+                  r="3.2"
+                  fill="#543D2B"
+                  class="animate-blink"
+                />
+                <circle
+                  cx="72"
+                  cy="53"
+                  r="3.2"
+                  fill="#543D2B"
+                  class="animate-blink"
+                />
+                <ellipse
+                  cx="42"
+                  cy="58"
+                  rx="4"
+                  ry="2.5"
+                  fill="#FFAEC0"
+                  opacity="0.6"
+                />
+                <ellipse
+                  cx="78"
+                  cy="58"
+                  rx="4"
+                  ry="2.5"
+                  fill="#FFAEC0"
+                  opacity="0.6"
+                />
+                <!-- Cute Nose & Mouth -->
+                <polygon points="60,57 57,54 63,54" fill="#FFAEC0" />
+                <path
+                  d="M 57 60 Q 60 63 60 58 Q 60 63 63 60"
+                  stroke="#543D2B"
+                  stroke-width="1.8"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+                <!-- Whiskers -->
+                <line
+                  x1="32"
+                  y1="55"
+                  x2="44"
+                  y2="56"
+                  stroke="#9B7D68"
+                  stroke-width="1.2"
+                />
+                <line
+                  x1="31"
+                  y1="61"
+                  x2="43"
+                  y2="60"
+                  stroke="#9B7D68"
+                  stroke-width="1.2"
+                />
+                <line
+                  x1="88"
+                  y1="55"
+                  x2="76"
+                  y2="56"
+                  stroke="#9B7D68"
+                  stroke-width="1.2"
+                />
+                <line
+                  x1="89"
+                  y1="61"
+                  x2="77"
+                  y2="60"
+                  stroke="#9B7D68"
+                  stroke-width="1.2"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Section Title & Add Task Button -->
+          <div class="flex items-center justify-between pt-1">
+            <div class="flex items-center gap-2">
+              <h3 class="heading-font font-extrabold text-lg text-[#543D2B]">
+                Today's Quests
+              </h3>
+              <span
+                class="bg-[#FFE4E8] text-[#9E3A52] text-xs font-bold px-2 py-0.5 rounded-full"
+              >
+                3 tasks
+              </span>
+            </div>
+
+            <button
+              onclick="setTab('modal')"
+              class="bg-[#7A583E] hover:bg-[#5E422C] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-sm hover:shadow transition flex items-center gap-1.5 active:scale-95"
+            >
+              <span>+</span> Add Task 🐾
+            </button>
+          </div>
+
+          <!-- Task List Items (Based strictly on existing API: title & body) -->
+          <div class="space-y-3.5">
+            <!-- Task 1: Active Task -->
+            <div
+              class="bg-white border border-[#EADBCE] rounded-3xl p-4 sm:p-5 shadow-sm hover:shadow-md transition group flex items-start justify-between gap-3 relative overflow-hidden"
+            >
+              <div class="flex items-start gap-3.5">
+                <!-- Paw Checkbox Button -->
+                <button
+                  class="mt-0.5 w-7 h-7 rounded-2xl border-2 border-[#D8C7B8] hover:border-[#FFB6C1] flex items-center justify-center text-transparent hover:text-[#FFB6C1] transition active:scale-90 bg-[#FFFDFB]"
+                >
+                  🐾
+                </button>
+                <div>
+                  <h4 class="font-bold text-[#543D2B] text-base leading-snug">
+                    Finish chapter 4 biology notes
+                  </h4>
+                  <p
+                    class="text-xs sm:text-sm text-[#846651] mt-1 font-medium leading-relaxed"
+                  >
+                    Review diagrams for plant photosynthesis and summarize
+                    chloroplast ultrastructure.
+                  </p>
+                  <div class="flex items-center gap-2 mt-2.5">
+                    <span
+                      class="text-[11px] text-[#A68874] font-semibold bg-[#FAF4ED] px-2 py-0.5 rounded-md border border-[#F0E6DC]"
+                    >
+                      API fields: title & body
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Actions (Edit, Delete) -->
+              <div class="flex items-center gap-1.5">
+                <button
+                  onclick="setTab('modal')"
+                  title="Edit Task"
+                  class="w-8 h-8 rounded-xl bg-[#F8F3EC] hover:bg-[#FFE4E8] text-[#846651] hover:text-[#9E3A52] flex items-center justify-center text-xs transition"
+                >
+                  ✏️
+                </button>
+                <button
+                  title="Delete Task"
+                  class="w-8 h-8 rounded-xl bg-[#F8F3EC] hover:bg-rose-100 text-[#846651] hover:text-rose-600 flex items-center justify-center text-xs transition"
+                >
+                  🗑️
+                </button>
+              </div>
+            </div>
+
+            <!-- Task 2: Another Active Task -->
+            <div
+              class="bg-white border border-[#EADBCE] rounded-3xl p-4 sm:p-5 shadow-sm hover:shadow-md transition group flex items-start justify-between gap-3"
+            >
+              <div class="flex items-start gap-3.5">
+                <button
+                  class="mt-0.5 w-7 h-7 rounded-2xl border-2 border-[#D8C7B8] hover:border-[#FFB6C1] flex items-center justify-center text-transparent hover:text-[#FFB6C1] transition active:scale-90 bg-[#FFFDFB]"
+                >
+                  🐾
+                </button>
+                <div>
+                  <h4 class="font-bold text-[#543D2B] text-base leading-snug">
+                    Solve 30 physics practice questions
+                  </h4>
+                  <p
+                    class="text-xs sm:text-sm text-[#846651] mt-1 font-medium leading-relaxed"
+                  >
+                    Focus on electric potential and capacitance formula
+                    applications.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button
+                  onclick="setTab('modal')"
+                  title="Edit Task"
+                  class="w-8 h-8 rounded-xl bg-[#F8F3EC] hover:bg-[#FFE4E8] text-[#846651] hover:text-[#9E3A52] flex items-center justify-center text-xs transition"
+                >
+                  ✏️
+                </button>
+                <button
+                  title="Delete Task"
+                  class="w-8 h-8 rounded-xl bg-[#F8F3EC] hover:bg-rose-100 text-[#846651] hover:text-rose-600 flex items-center justify-center text-xs transition"
+                >
+                  🗑️
+                </button>
+              </div>
+            </div>
+
+            <!-- Task 3: Completed Task (Visual state) -->
+            <div
+              class="bg-[#F8F5F2] border border-[#EBDCD0] rounded-3xl p-4 sm:p-5 opacity-75 flex items-start justify-between gap-3"
+            >
+              <div class="flex items-start gap-3.5">
+                <!-- Checked Paw Checkbox -->
+                <button
+                  class="mt-0.5 w-7 h-7 rounded-2xl bg-[#FFE4E8] border-2 border-[#FFB6C1] flex items-center justify-center text-xs shadow-inner"
+                >
+                  🐾
+                </button>
+                <div>
+                  <h4
+                    class="font-bold text-[#8C7565] line-through text-base leading-snug"
+                  >
+                    Buy fresh milk and cat snacks
+                  </h4>
+                  <p
+                    class="text-xs sm:text-sm text-[#AFA196] line-through mt-1 font-medium"
+                  >
+                    Salmon treats and low lactose milk from the pet corner.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button
+                  title="Delete Task"
+                  class="w-8 h-8 rounded-xl bg-[#EFE9E2] hover:bg-rose-100 text-[#846651] hover:text-rose-600 flex items-center justify-center text-xs transition"
+                >
+                  🗑️
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Walking Cat at bottom of list -->
+          <div
+            class="pt-4 flex items-center justify-center gap-2 text-xs text-[#9B7D68] font-medium"
+          >
+            <span class="text-base">🐈</span>
+            <span>Tip: Click the paw on any card to mark it finished!</span>
+          </div>
+        </div>
+
+        <!-- View 2: Empty State (Sleeping Cat) -->
+        <div
+          id="view-empty"
+          class="hidden py-8 flex flex-col items-center justify-center text-center"
+        >
+          <!-- Sleeping Cat Illustration -->
+          <div class="relative w-40 h-36 flex items-center justify-center mb-3">
+            <!-- Zzz floating bubbles -->
+            <div
+              class="absolute top-2 right-8 text-sm font-extrabold text-[#C4B5FD] animate-zzz-1"
+            >
+              z
+            </div>
+            <div
+              class="absolute top-0 right-4 text-base font-extrabold text-[#C4B5FD] animate-zzz-2"
+            >
+              Z
+            </div>
+            <div
+              class="absolute -top-3 right-0 text-lg font-extrabold text-[#C4B5FD] animate-zzz-3"
+            >
+              Z
+            </div>
+
+            <!-- Sleeping Cat SVG -->
+            <svg viewBox="0 0 140 120" class="w-36 h-36 drop-shadow">
+              <!-- Cozy Pillow / Blanket -->
+              <ellipse
+                cx="70"
+                cy="90"
+                rx="55"
+                ry="18"
+                fill="#F1EFFB"
+                stroke="#D5CFF2"
+                stroke-width="2"
+              />
+              <!-- Curled Cat Body -->
+              <ellipse cx="70" cy="75" rx="38" ry="26" fill="#EAD8C7" />
+              <ellipse cx="72" cy="77" rx="26" ry="18" fill="#FBF4ED" />
+              <!-- Curled Tail around body -->
+              <path
+                d="M 105 75 C 115 88, 85 100, 55 95"
+                stroke="#D9C2AD"
+                stroke-width="9"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <!-- Head tucked in sleeping -->
+              <circle cx="48" cy="65" r="20" fill="#EAD8C7" />
+              <!-- Sleeping ears -->
+              <polygon points="35,52 38,36 48,47" fill="#EAD8C7" />
+              <polygon points="37,50 39,40 46,47" fill="#FFB6C1" />
+              <polygon points="56,48 64,36 67,52" fill="#EAD8C7" />
+              <polygon points="58,48 63,40 65,50" fill="#FFB6C1" />
+              <!-- Curved Sleeping Eyes ^ ^ -->
+              <path
+                d="M 40 66 Q 44 63 48 66"
+                stroke="#543D2B"
+                stroke-width="2"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <ellipse
+                cx="38"
+                cy="70"
+                rx="3"
+                ry="1.5"
+                fill="#FFAEC0"
+                opacity="0.6"
+              />
+              <polygon points="49,70 47,68 51,68" fill="#FFAEC0" />
+            </svg>
+          </div>
+
+          <h3 class="heading-font font-extrabold text-2xl text-[#543D2B] mb-1">
+            Nothing here yet 💤
+          </h3>
+          <p class="text-sm text-[#846651] max-w-xs font-medium mb-6">
+            Your little cat is waiting for some tasks!
+          </p>
+
+          <button
+            onclick="setTab('modal')"
+            class="bg-[#FFE4E8] hover:bg-[#FFD4DC] text-[#9E3A52] border border-[#FFB6C1] font-bold text-sm px-5 py-3 rounded-2xl shadow-sm transition active:scale-95 flex items-center gap-2"
+          >
+            <span>🐾</span> Add Your First Task
+          </button>
+        </div>
+
+        <!-- View 3: Celebration State (All Done) -->
+        <div
+          id="view-celebration"
+          class="hidden py-8 flex flex-col items-center justify-center text-center"
+        >
+          <!-- Happy Celebration Cat -->
+          <div class="relative w-40 h-36 flex items-center justify-center mb-3">
+            <!-- Sparkles -->
+            <span class="absolute top-2 left-6 text-xl animate-bounce-gentle"
+              >✨</span
+            >
+            <span
+              class="absolute top-0 right-6 text-2xl animate-bounce-gentle"
+              style="animation-delay: 0.8s"
+              >✨</span
+            >
+            <span
+              class="absolute bottom-6 right-4 text-base animate-bounce-gentle"
+              style="animation-delay: 1.4s"
+              >⭐</span
+            >
+
+            <!-- Happy Cat SVG -->
+            <svg viewBox="0 0 140 120" class="w-36 h-36 drop-shadow-md">
+              <!-- Cat Body -->
+              <ellipse cx="70" cy="80" rx="30" ry="28" fill="#EAD8C7" />
+              <ellipse cx="70" cy="82" rx="22" ry="20" fill="#FBF4ED" />
+              <!-- Waving Left Paw -->
+              <ellipse
+                cx="44"
+                cy="62"
+                rx="8"
+                ry="12"
+                fill="#EAD8C7"
+                transform="rotate(-30 44 62)"
+              />
+              <circle cx="41" cy="54" r="6" fill="#FDF9F5" />
+              <!-- Waving Right Paw -->
+              <ellipse
+                cx="96"
+                cy="62"
+                rx="8"
+                ry="12"
+                fill="#EAD8C7"
+                transform="rotate(30 96 62)"
+              />
+              <circle cx="99" cy="54" r="6" fill="#FDF9F5" />
+              <!-- Tail Wiggle -->
+              <path
+                d="M96 82 C 115 82, 120 62, 115 50"
+                stroke="#D9C2AD"
+                stroke-width="7"
+                fill="none"
+                stroke-linecap="round"
+                class="animate-tail"
+              />
+              <!-- Head -->
+              <circle cx="70" cy="48" r="26" fill="#EAD8C7" />
+              <!-- Ears -->
+              <polygon points="48,38 52,18 64,30" fill="#EAD8C7" />
+              <polygon points="50,36 53,22 61,30" fill="#FFB6C1" />
+              <polygon points="92,38 88,18 76,30" fill="#EAD8C7" />
+              <polygon points="90,36 87,22 79,30" fill="#FFB6C1" />
+              <!-- Happy Smiling Eyes ^ ^ -->
+              <path
+                d="M 58 48 Q 63 43 68 48"
+                stroke="#543D2B"
+                stroke-width="2.2"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 72 48 Q 77 43 82 48"
+                stroke="#543D2B"
+                stroke-width="2.2"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <!-- Rosy Cheeks -->
+              <ellipse
+                cx="54"
+                cy="54"
+                rx="4"
+                ry="2.5"
+                fill="#FFAEC0"
+                opacity="0.8"
+              />
+              <ellipse
+                cx="86"
+                cy="54"
+                rx="4"
+                ry="2.5"
+                fill="#FFAEC0"
+                opacity="0.8"
+              />
+              <!-- Open Happy Smile -->
+              <polygon points="70,52 67,50 73,50" fill="#FFAEC0" />
+              <path d="M 66 56 Q 70 63 74 56 Z" fill="#E86E8C" />
+            </svg>
+          </div>
+
+          <h3 class="heading-font font-extrabold text-2xl text-[#543D2B] mb-1">
+            All done! You're pawsome! 🐱✨
+          </h3>
+          <p class="text-sm text-[#846651] max-w-xs font-medium mb-6">
+            Every single quest is finished. Time for some tuna treats and a cozy
+            nap!
+          </p>
+
+          <button
+            onclick="setTab('dashboard')"
+            class="bg-[#E8E5F8] hover:bg-[#DED9F5] text-[#58488A] border border-[#D5CFF2] font-bold text-sm px-5 py-2.5 rounded-2xl shadow-sm transition active:scale-95"
+          >
+            View Tasks
+          </button>
+        </div>
+
+        <!-- View 4: Add/Edit Task Modal Preview -->
+        <div id="view-modal" class="hidden">
+          <div
+            class="bg-white border-2 border-[#EADBCE] rounded-3xl p-6 shadow-lg relative"
+          >
+            <div
+              class="flex items-center justify-between border-b border-[#F5EDE5] pb-3 mb-4"
+            >
+              <div class="flex items-center gap-2">
+                <span class="text-xl">✨</span>
+                <h3 class="heading-font font-extrabold text-lg text-[#543D2B]">
+                  Add New Task
+                </h3>
+              </div>
+              <button
+                onclick="setTab('dashboard')"
+                class="text-xs bg-[#F5ECE2] text-[#846651] px-2.5 py-1 rounded-xl font-bold"
+              >
+                Close ✕
+              </button>
+            </div>
+
+            <form onsubmit="event.preventDefault()" class="space-y-4">
+              <div>
+                <label
+                  class="block text-xs font-bold text-[#7A583E] uppercase tracking-wider mb-1.5"
+                >
+                  Task Title *
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Read chapter 2 of biology"
+                  value="Review chemical kinetics formulas"
+                  class="w-full bg-[#FAF7F2] border border-[#E0D2C5] rounded-2xl px-4 py-2.5 text-sm text-[#543D2B] focus:outline-none focus:ring-2 focus:ring-[#FFB6C1] transition font-medium"
+                />
+                <span class="text-[11px] text-[#A68874] mt-1 block"
+                  >Maps directly to backend schema: <code>title</code></span
+                >
+              </div>
+
+              <div>
+                <label
+                  class="block text-xs font-bold text-[#7A583E] uppercase tracking-wider mb-1.5"
+                >
+                  Task Description / Body *
+                </label>
+                <textarea
+                  rows="3"
+                  placeholder="Write more details here..."
+                  class="w-full bg-[#FAF7F2] border border-[#E0D2C5] rounded-2xl px-4 py-2.5 text-sm text-[#543D2B] focus:outline-none focus:ring-2 focus:ring-[#FFB6C1] transition font-medium"
+                >
+Solve 15 numerical problems on Arrhenius equation and activation energy.</textarea
+                >
+                <span class="text-[11px] text-[#A68874] mt-1 block"
+                  >Maps directly to backend schema: <code>body</code></span
+                >
+              </div>
+
+              <div class="pt-2 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onclick="setTab('dashboard')"
+                  class="px-4 py-2 rounded-2xl text-xs font-bold text-[#846651] hover:bg-[#F5ECE2] transition"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onclick="setTab('dashboard')"
+                  class="px-5 py-2.5 rounded-2xl text-xs font-bold bg-[#7A583E] hover:bg-[#5E422C] text-white shadow-sm transition active:scale-95 flex items-center gap-1.5"
+                >
+                  <span>🐾</span> Save Task
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- View 5: Sign In / Sign Up Modal Preview -->
+        <div id="view-auth" class="hidden">
+          <div
+            class="bg-white border-2 border-[#EADBCE] rounded-3xl p-6 shadow-lg max-w-md mx-auto"
+          >
+            <div class="text-center mb-5">
+              <div
+                class="w-12 h-12 rounded-2xl bg-[#FFE4E8] mx-auto flex items-center justify-center text-2xl shadow-inner mb-2"
+              >
+                🐱
+              </div>
+              <h3 class="heading-font font-extrabold text-xl text-[#543D2B]">
+                Welcome to PawDo
+              </h3>
+              <p class="text-xs text-[#846651] font-medium">
+                Connect with your existing backend account
+              </p>
+            </div>
+
+            <!-- Tabs: Sign In / Sign Up -->
+            <div class="flex bg-[#F5ECE2] p-1 rounded-2xl mb-4">
+              <button
+                class="flex-1 py-1.5 text-xs font-bold rounded-xl bg-white text-[#543D2B] shadow-sm"
+              >
+                Sign In
+              </button>
+              <button
+                class="flex-1 py-1.5 text-xs font-medium rounded-xl text-[#846651] hover:text-[#543D2B]"
+              >
+                Sign Up
+              </button>
+            </div>
+
+            <form onsubmit="event.preventDefault()" class="space-y-3.5">
+              <div>
+                <label
+                  class="block text-xs font-bold text-[#7A583E] uppercase tracking-wider mb-1"
+                >
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  value="zoyanisarr9@gmail.com"
+                  class="w-full bg-[#FAF7F2] border border-[#E0D2C5] rounded-2xl px-4 py-2.5 text-sm text-[#543D2B] focus:outline-none focus:ring-2 focus:ring-[#FFB6C1] transition font-medium"
+                />
+              </div>
+
+              <div>
+                <label
+                  class="block text-xs font-bold text-[#7A583E] uppercase tracking-wider mb-1"
+                >
+                  Password
+                </label>
+                <input
+                  type="password"
+                  value="••••••••"
+                  class="w-full bg-[#FAF7F2] border border-[#E0D2C5] rounded-2xl px-4 py-2.5 text-sm text-[#543D2B] focus:outline-none focus:ring-2 focus:ring-[#FFB6C1] transition font-medium"
+                />
+              </div>
+
+              <button
+                type="button"
+                onclick="setTab('dashboard')"
+                class="w-full mt-2 py-3 rounded-2xl text-xs font-bold bg-[#7A583E] hover:bg-[#5E422C] text-white shadow-sm transition active:scale-95 flex items-center justify-center gap-1.5"
+              >
+                <span>🐾</span> Sign In with Backend API
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tabs = ['dashboard', 'empty', 'celebration', 'modal', 'auth'];
+
+      function setTab(activeTab) {
+        tabs.forEach((tab) => {
+          const view = document.getElementById('view-' + tab);
+          const btn = document.getElementById('btn-' + tab);
+          if (view) {
+            if (tab === activeTab) {
+              view.classList.remove('hidden');
+            } else {
+              view.classList.add('hidden');
+            }
+          }
+          if (btn) {
+            if (tab === activeTab) {
+              btn.className =
+                'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-[#FFE4E8] text-[#9E3A52] shadow-sm';
+            } else {
+              btn.className =
+                'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-[#7A583E] hover:bg-[#F3ECE4]';
+            }
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
